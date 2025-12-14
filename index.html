@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmers' Cooperative Information System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Farmer's Cooperative EA</h2>
+        <button class="nav-btn active" onclick="showSection('dashboard')">Dashboard</button>
+        <button class="nav-btn" onclick="showSection('members')">Member Registry</button>
+        <button class="nav-btn" onclick="showSection('sales')">Produce Sales</button>
+        <button class="nav-btn" onclick="showSection('inventory')">Farm Input Inventory</button>
+    </div>
+
+    <div class="main-content">
+
+        <div id="dashboard" class="section active">
+            <h1>Cooperative Overview</h1>
+            
+            <div class="card-container"></div>
+                <div class="card" style="border-left-color: var(--primary-color);">
+                    <h3>Total Members</h3>
+                    <p id="total-members-count" style="font-size: 2rem; font-weight: bold;">0</p>
+                </div>
+                <div class="card" style="border-left-color: var(--primary-color);">
+                    <h3>Total Sales Revenue</h3>
+                    <p id="total-sales-count" style="font-size: 2rem; font-weight: bold;">₱ 0.00</p>
+                </div>
+                <div class="card" style="border-left-color: var(--primary-color);">
+                    <h3>Input Items in Stock</h3>
+                    <p id="total-stock-count" style="font-size: 2rem; font-weight: bold;">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="members" class="section">
+            <h1>Member Registry System</h1>
+            <p><em>Register new farmers, manage member profiles, and track cooperative membership.</em></p>
+            
+            <div class="form-box">
+                <h3>Register New Farmer</h3>
+                <form id="memberForm" onsubmit="addMember(event)">
+                    <label>First Name</label>
+                    <input type="text" id="m-fname" required>
+                    
+                    <label>Last Name</label>
+                    <input type="text" id="m-lname" required>
+                    
+                    <label>Address / Farm Location</label>
+                    <input type="text" id="m-address" required>
+                    
+                    <label>Contact Number</label>
+                    <input type="text" id="m-contact" required>
+
+                    <button type="submit" class="action-btn">Register Member</button>
+                </form>
+            </div>
+
+            <h3>Registered Members Directory</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Member ID</th>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>Date Joined</th>
+                    </tr>
+                </thead>
+                <tbody id="memberTableBody">
+
+                </tbody>
+            </table>
+        </div>
+
+
+        <div id="sales" class="section">
+            <h1>Produce Sales Tracking System</h1>
+            <p><em>Note: Only registered farmers can record sales.</em></p>
+
+            <div class="form-box">
+                <h3>Record New Sale</h3>
+                <form id="salesForm" onsubmit="addSale(event)">
+                    <label>Select Member (Farmer)</label>
+                    <select id="s-member" required>
+                        <option value="">-- Select Registered Member --</option>
+
+                    </select>
+
+                    <label>Produce Name (e.g., Rice, Corn)</label>
+                    <input type="text" id="s-product" required>
+
+                    <label>Quantity (kg)</label>
+                    <input type="number" id="s-qty" min="1" step="0.1" oninput="calculateTotal()" required>
+
+                    <label>Unit Price (₱ per kg)</label>
+                    <input type="number" id="s-price" min="1" step="0.01" oninput="calculateTotal()" required>
+
+                    <label>Total Amount: <span id="s-total-display">₱ 0.00</span></label>
+                    
+                    <button type="submit" class="action-btn">Record Transaction</button>
+                </form>
+            </div>
+
+            <h3>Sales Ledger</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sale ID</th>
+                        <th>Farmer Name</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Total (₱)</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="salesTableBody">
+                </tbody>
+            </table>
+        </div>
+
+
+        <div id="inventory" class="section">
+            <h1>Farm Input Inventory System</h1>
+            <p><em>Tracks: Seeds, Fertilizers, and Tools.</em></p>
+
+            <div class="form-box">
+                <h3>Add Stock / New Input</h3>
+                <form id="inventoryForm" onsubmit="addInventory(event)">
+                    <label>Input Name</label>
+                    <input type="text" id="i-name" placeholder="e.g., Urea Fertilizer" required>
+
+                    <label>Type</label>
+                    <select id="i-type">
+                        <option value="Fertilizer">Fertilizer</option>
+                        <option value="Seeds">Seeds</option>
+                        <option value="Tools">Tools</option>
+                        <option value="Equipment">Equipment</option>
+                    </select>
+
+                    <label>Quantity Added</label>
+                    <input type="number" id="i-qty" min="1" required>
+
+                    <button type="submit" class="action-btn">Update Inventory</button>
+                </form>
+            </div>
+
+            <h3>Current Inventory Levels</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Input ID</th>
+                        <th>Item Name</th>
+                        <th>Type</th>
+                        <th>Stock Level</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryTableBody">
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
